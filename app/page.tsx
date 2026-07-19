@@ -1,65 +1,423 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
 
 export default function Home() {
+  const services = [
+    {
+      icon: "🤖",
+      title: "Local AI Model Setup",
+      text: "Deploy private AI models, GPU environments, Ollama systems, and secure local intelligence platforms.",
+    },
+    {
+      icon: "🎨",
+      title: "ComfyUI AI Workflows",
+      text: "Create advanced image generation pipelines, automation workflows, and custom AI production systems.",
+    },
+    {
+      icon: "💻",
+      title: "Custom Applications",
+      text: "Build Next.js platforms, dashboards, SaaS products, and business applications from idea to launch.",
+    },
+    {
+      icon: "💬",
+      title: "AI Chatbots",
+      text: "Create intelligent assistants connected to websites, documents, databases, and private knowledge.",
+    },
+    {
+      icon: "🚀",
+      title: "Deployment Systems",
+      text: "Move projects from localhost to production using Docker, cloud servers, and automated pipelines.",
+    },
+    {
+      icon: "💳",
+      title: "Billing Platforms",
+      text: "Subscription systems, payments, user accounts, and backend services for digital products.",
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div
+      style={{
+        minHeight: "100vh",
+        background:
+          "radial-gradient(circle at top,#172554,#020617 45%)",
+        color: "#fff",
+        fontFamily:
+          "Inter,system-ui,sans-serif",
+      }}
+    >
+
+      {/* NAV */}
+
+      <header
+        style={{
+          padding:"22px 40px",
+          borderBottom:
+            "1px solid rgba(255,255,255,.1)",
+          backdropFilter:"blur(20px)",
+        }}
+      >
+
+        <div
+          style={{
+            maxWidth:"1200px",
+            margin:"auto",
+            display:"flex",
+            justifyContent:"space-between",
+            alignItems:"center",
+            flexWrap:"wrap",
+            gap:"20px",
+          }}
+        >
+
+          <Link
+            href="/"
+            style={{
+              display:"flex",
+              alignItems:"center",
+              gap:"12px",
+              color:"#fff",
+              textDecoration:"none",
+              fontSize:"22px",
+              fontWeight:900,
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+            <img
+              src="/logo.png"
+              alt="logo"
+              style={{
+                width:"42px",
+                height:"42px",
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+            SonicResume Group
+
+          </Link>
+
+
+          <nav
+            style={{
+              display:"flex",
+              gap:"22px",
+              flexWrap:"wrap",
+            }}
           >
-            Documentation
-          </a>
+
+            {[
+              ["Services","/services"],
+              ["Catalog","/catalog"],
+              ["About","/about"],
+              ["Contact","/contact"],
+            ].map(([name,url])=>(
+              <Link
+                key={name}
+                href={url}
+                style={{
+                  color:"#cbd5e1",
+                  textDecoration:"none",
+                  fontWeight:600,
+                }}
+              >
+                {name}
+              </Link>
+            ))}
+
+          </nav>
+
         </div>
+
+      </header>
+
+
+
+      {/* HERO */}
+
+      <main
+        style={{
+          maxWidth:"1200px",
+          margin:"auto",
+          padding:"80px 30px",
+        }}
+      >
+
+        <section
+          style={{
+            display:"grid",
+            gridTemplateColumns:
+              "repeat(auto-fit,minmax(350px,1fr))",
+            gap:"50px",
+            alignItems:"center",
+          }}
+        >
+
+          <div>
+
+            <div
+              style={{
+                display:"inline-block",
+                padding:"8px 16px",
+                borderRadius:"999px",
+                background:
+                  "rgba(34,211,238,.15)",
+                color:"#22d3ee",
+                fontWeight:700,
+              }}
+            >
+              AI SOFTWARE ENGINEERING STUDIO
+            </div>
+
+
+            <h1
+              style={{
+                fontSize:"58px",
+                lineHeight:1.05,
+                marginTop:"25px",
+              }}
+            >
+              Build AI Systems.
+              <br/>
+              Launch Digital Products.
+            </h1>
+
+
+            <p
+              style={{
+                color:"#cbd5e1",
+                fontSize:"20px",
+                lineHeight:1.7,
+                marginTop:"25px",
+              }}
+            >
+              SonicResume Group builds private AI infrastructure,
+              custom applications, automation systems, chatbots,
+              and production-ready software platforms.
+            </p>
+
+
+            <div
+              style={{
+                display:"flex",
+                gap:"15px",
+                marginTop:"35px",
+              }}
+            >
+
+              <Link
+                href="/contact"
+                style={{
+                  background:
+                    "linear-gradient(90deg,#06b6d4,#7c3aed)",
+                  color:"#fff",
+                  padding:"16px 30px",
+                  borderRadius:"12px",
+                  textDecoration:"none",
+                  fontWeight:800,
+                }}
+              >
+                Start Project
+              </Link>
+
+
+              <Link
+                href="/services"
+                style={{
+                  border:
+                    "1px solid #334155",
+                  padding:"16px 30px",
+                  borderRadius:"12px",
+                  color:"#fff",
+                  textDecoration:"none",
+                  fontWeight:700,
+                }}
+              >
+                Services
+              </Link>
+
+            </div>
+
+          </div>
+
+
+
+          <div
+            style={{
+              position:"relative",
+            }}
+          >
+
+            <img
+              src="/og.png"
+              alt="AI platform"
+              style={{
+                width:"100%",
+                borderRadius:"30px",
+                boxShadow:
+                  "0 40px 100px rgba(0,0,0,.6)",
+              }}
+            />
+
+
+          </div>
+
+
+        </section>
+
+
+
+        {/* SERVICES */}
+
+        <section
+          style={{
+            marginTop:"120px",
+          }}
+        >
+
+          <h2
+            style={{
+              textAlign:"center",
+              fontSize:"42px",
+            }}
+          >
+            What We Build
+          </h2>
+
+
+          <div
+            style={{
+              display:"grid",
+              gridTemplateColumns:
+              "repeat(auto-fit,minmax(300px,1fr))",
+              gap:"25px",
+              marginTop:"50px",
+            }}
+          >
+
+          {services.map((item)=>(
+
+            <div
+              key={item.title}
+              style={{
+                background:
+                  "rgba(15,23,42,.7)",
+                border:
+                  "1px solid rgba(148,163,184,.2)",
+                borderRadius:"24px",
+                padding:"30px",
+                backdropFilter:"blur(20px)",
+                transition:"transform .3s",
+              }}
+            >
+
+              <div
+                style={{
+                  fontSize:"38px",
+                }}
+              >
+                {item.icon}
+              </div>
+
+              <h3
+                style={{
+                  fontSize:"24px",
+                }}
+              >
+                {item.title}
+              </h3>
+
+              <p
+                style={{
+                  color:"#94a3b8",
+                  lineHeight:1.7,
+                }}
+              >
+                {item.text}
+              </p>
+
+            </div>
+
+          ))}
+
+          </div>
+
+        </section>
+
+
+
+        {/* PROCESS */}
+
+        <section
+          style={{
+            marginTop:"120px",
+            textAlign:"center",
+          }}
+        >
+
+          <h2
+            style={{
+              fontSize:"40px",
+            }}
+          >
+            From Idea To Production
+          </h2>
+
+          <p
+            style={{
+              color:"#94a3b8",
+              fontSize:"18px",
+            }}
+          >
+            Design → Build → Deploy → Scale
+          </p>
+
+        </section>
+
+
       </main>
+
+
+
+      {/* FOOTER */}
+
+      <footer
+        style={{
+          borderTop:
+          "1px solid rgba(255,255,255,.1)",
+          padding:"35px 30px",
+          color:"#94a3b8",
+        }}
+      >
+
+        <div
+          style={{
+            maxWidth:"1200px",
+            margin:"auto",
+            display:"flex",
+            justifyContent:"space-between",
+            flexWrap:"wrap",
+          }}
+        >
+
+          <div>
+            © {new Date().getFullYear()}
+            {" "}
+            <strong>
+              SonicResume Group
+            </strong>
+          </div>
+
+
+          <div>
+            AI Systems • Apps • Automation • Deployment
+          </div>
+
+        </div>
+
+      </footer>
+
+
     </div>
   );
 }
