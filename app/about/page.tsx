@@ -1,120 +1,262 @@
-"use client";
-
-import Link from 'next/link';
-
 export default function AboutPage() {
-  const menuLinks = [
-    { label: 'Home', path: '/' },
-    { label: 'Catalog', path: '/catalog' },
-    { label: 'Services', path: '/services' },
-    { label: 'About', path: '/about' },
-    { label: 'Contact', path: '/contact' }
-  ];
-
   return (
-    <div style={{ 
-      fontFamily: 'Inter, system-ui, -apple-system, sans-serif', 
-      background: '#ffffff', // Pure white page background
-      color: '#1e293b', 
-      minHeight: '100vh',
-      padding: '0 16px',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'space-between',
-      overflowX: 'hidden',
-      boxSizing: 'border-box'
-    }}>
-      
-      {/* Mobile-Friendly Navigation Bar */}
-      <header style={{ 
-        maxWidth: '1200px', 
-        width: '100%', 
-        margin: '0 auto', 
-        padding: '20px 0', 
-        display: 'flex', 
-        flexDirection: 'row',
-        flexWrap: 'wrap', 
-        justifyContent: 'space-between', 
-        alignItems: 'center', 
-        gap: '15px', 
-        borderBottom: '1px solid #e2e8f0',
-        boxSizing: 'border-box'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          {/* Logo Built Directly into the Code */}
-          <div style={{ 
-            width: '40px', 
-            height: '40px', 
-            borderRadius: '50%', 
-            border: '4px solid #00469c', 
-            borderRightColor: 'transparent',
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center', 
-            position: 'relative',
-            boxSizing: 'border-box'
-          }}>
-            <span style={{ color: '#00469c', fontWeight: '900', fontSize: '18px', marginLeft: '-2px' }}>S</span>
-            <div style={{ position: 'absolute', right: '-8px', top: '7px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-              <div style={{ width: '5px', height: '5px', background: '#0080ff' }}></div>
-              <div style={{ width: '5px', height: '5px', background: '#0080ff' }}></div>
-              <div style={{ width: '5px', height: '5px', background: '#0080ff' }}></div>
-            </div>
-          </div>
-          <span style={{ fontWeight: 'bold', fontSize: '19px', color: '#00469c', letterSpacing: '0.5px' }}>SonicResume Group</span>
-        </div>
-
-        {/* Dynamic Navigation Menu */}
-        <nav style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '14px', fontWeight: '500' }}>
-          {menuLinks.map((link, idx) => (
-            <Link key={idx} href={link.path} style={{ color: link.label === 'About' ? '#00469c' : '#475569', textDecoration: 'none', fontWeight: link.label === 'About' ? 'bold' : '500', padding: '6px 0' }}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      </header>
-
-      {/* Main Content Layout Container */}
-      <main style={{ maxWidth: '1200px', width: '100%', margin: '30px auto', boxSizing: 'border-box' }}>
-        <div style={{ marginBottom: '30px', textAlign: 'left' }}>
-          <h1 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '10px', color: '#0f172a' }}>About SonicResume Group</h1>
-          <p style={{ color: '#475569', fontSize: '15px', maxWidth: '700px', lineHeight: '1.6' }}>
-            Evolving from career-focused solutions into a broader group delivering integrated technology, automation, and modern digital services.
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#ffffff",
+        color: "#0f172a",
+        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        padding: "48px 20px 60px",
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "1100px",
+          margin: "0 auto",
+        }}
+      >
+        {/* Page heading */}
+        <section style={{ marginBottom: "40px" }}>
+          <p
+            style={{
+              margin: "0 0 10px",
+              fontSize: "13px",
+              fontWeight: 700,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              color: "#00469c",
+            }}
+          >
+            Built For Speed
           </p>
-        </div>
-        {/* BLUE AND WHITE HIGH-CONTRAST DATA BLOCK */}
-        <div style={{ 
-          background: '#00469c', // Corporate brand blue panel background
-          padding: '35px 25px', 
-          borderRadius: '16px', 
-          boxShadow: '0 10px 25px rgba(0, 70, 156, 0.15)',
-          boxSizing: 'border-box',
-          textAlign: 'left'
-        }}>
-          <h2 style={{ fontSize: '22px', fontWeight: '800', margin: '0 0 15px 0', color: '#ffffff' }}>Ecosystem & Vision</h2>
-          <p style={{ color: '#ffffff', fontSize: '14px', lineHeight: '1.6', margin: '0 0 20px 0', opacity: '0.95' }}>
-            SonicResume Group brings speed, intelligence, and continuity together. We build our applications using modern, reliable technologies, with Python and Node.js at the core. Python powers our background intelligence, analysis, and deep file processing, while Node.js handles fast runtime APIs, real-time automation, and secure system integrations.
-          </p>
-          <p style={{ color: '#ffffff', fontSize: '14px', lineHeight: '1.6', margin: 0, opacity: '0.9' }}>
-            Our applications are explicitly designed to operate as a completely connected network of services rather than isolated software pieces. Components naturally share internal environment data, context parameter layers, and data paths so your systems stay in sync and automation occurs smoothly across local files or active global cloud clusters.
-          </p>
-        </div>
 
-      </main>
+          <h1
+            style={{
+              margin: "0 0 16px",
+              fontSize: "clamp(34px, 5vw, 56px)",
+              lineHeight: 1.05,
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+            }}
+          >
+            About Us
+          </h1>
 
-      {/* Mobile-Friendly Footer */}
-      <footer style={{ maxWidth: '1200px', width: '100%', margin: '30px auto 0 auto', padding: '30px 0', borderTop: '1px solid #e2e8f0', color: '#64748b', fontSize: '12px', boxSizing: 'border-box' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
-          <div>
-            <p style={{ fontWeight: 'bold', color: '#475569', margin: '0 0 5px 0' }}>SonicResume Group</p>
-            <p style={{ margin: '0', fontSize: '11px', color: '#94a3b8' }}>Proudly powered by Noah a Division of SonicResume Group</p>
+          <p
+            style={{
+              margin: 0,
+              maxWidth: "760px",
+              fontSize: "18px",
+              lineHeight: 1.7,
+              color: "#475569",
+            }}
+          >
+            SonicResume Group is building a connected ecosystem of modern
+            technology, automation, career solutions, and digital services.
+          </p>
+        </section>
+
+        {/* Main blue panel */}
+        <section
+          style={{
+            background: "#00469c",
+            borderRadius: "20px",
+            padding: "40px",
+            color: "#ffffff",
+            boxShadow: "0 18px 45px rgba(0, 70, 156, 0.16)",
+            marginBottom: "32px",
+          }}
+        >
+          <h2
+            style={{
+              margin: "0 0 18px",
+              fontSize: "28px",
+              lineHeight: 1.2,
+              fontWeight: 800,
+            }}
+          >
+            Ecosystem & Vision
+          </h2>
+
+          <p
+            style={{
+              margin: "0 0 18px",
+              fontSize: "16px",
+              lineHeight: 1.75,
+              opacity: 0.97,
+            }}
+          >
+            SonicResume Group brings speed, intelligence, continuity, and
+            practical digital tools together. Our platforms are designed to
+            support people, businesses, and connected workflows through
+            modern software and automation.
+          </p>
+
+          <p
+            style={{
+              margin: 0,
+              fontSize: "16px",
+              lineHeight: 1.75,
+              opacity: 0.92,
+            }}
+          >
+            Python and Node.js form an important part of our technology
+            foundation, supporting intelligent processing, APIs, automation,
+            integrations, and secure service communication across our
+            applications.
+          </p>
+        </section>
+
+        {/* Three feature cards */}
+        <section
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: "20px",
+            marginBottom: "32px",
+          }}
+        >
+          <div
+            style={{
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "28px",
+              background: "#ffffff",
+            }}
+          >
+            <h3
+              style={{
+                margin: "0 0 10px",
+                fontSize: "19px",
+                fontWeight: 800,
+              }}
+            >
+              Technology
+            </h3>
+
+            <p
+              style={{
+                margin: 0,
+                color: "#64748b",
+                lineHeight: 1.65,
+                fontSize: "14px",
+              }}
+            >
+              Reliable modern technologies built for performance,
+              maintainability, and scalable digital services.
+            </p>
           </div>
-          <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-            <span style={{ cursor: 'pointer' }}>Privacy Policy</span>
-            <span style={{ cursor: 'pointer' }}>Terms & Conditions</span>
+
+          <div
+            style={{
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "28px",
+              background: "#ffffff",
+            }}
+          >
+            <h3
+              style={{
+                margin: "0 0 10px",
+                fontSize: "19px",
+                fontWeight: 800,
+              }}
+            >
+              Automation
+            </h3>
+
+            <p
+              style={{
+                margin: 0,
+                color: "#64748b",
+                lineHeight: 1.65,
+                fontSize: "14px",
+              }}
+            >
+              Connected workflows that reduce repetitive work and keep
+              systems, files, services, and data moving efficiently.
+            </p>
           </div>
-        </div>
-      </footer>
-    </div>
+
+          <div
+            style={{
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "28px",
+              background: "#ffffff",
+            }}
+          >
+            <h3
+              style={{
+                margin: "0 0 10px",
+                fontSize: "19px",
+                fontWeight: 800,
+              }}
+            >
+              Connected Services
+            </h3>
+
+            <p
+              style={{
+                margin: 0,
+                color: "#64748b",
+                lineHeight: 1.65,
+                fontSize: "14px",
+              }}
+            >
+              Applications designed to work together instead of operating as
+              isolated tools.
+            </p>
+          </div>
+        </section>
+
+        {/* Closing section */}
+        <section
+          style={{
+            padding: "28px 0 0",
+            borderTop: "1px solid #e2e8f0",
+          }}
+        >
+          <h2
+            style={{
+              margin: "0 0 12px",
+              fontSize: "24px",
+              fontWeight: 800,
+            }}
+          >
+            Building Forward
+          </h2>
+
+          <p
+            style={{
+              margin: 0,
+              maxWidth: "850px",
+              color: "#475569",
+              fontSize: "15px",
+              lineHeight: 1.75,
+            }}
+          >
+            Our goal is to build a flexible digital ecosystem where career
+            tools, business services, automation, intelligence, and modern
+            software can grow together while remaining simple to use.
+          </p>
+        </section>
+
+        <footer
+          style={{
+            marginTop: "50px",
+            paddingTop: "24px",
+            borderTop: "1px solid #e2e8f0",
+            color: "#94a3b8",
+            fontSize: "12px",
+          }}
+        >
+          SonicResume Group · Proudly powered by Noah, a Division of
+          SonicResume Group
+        </footer>
+      </div>
+    </main>
   );
 }

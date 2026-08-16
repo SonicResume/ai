@@ -1,377 +1,636 @@
 "use client";
 
 import {
-  Globe,
-  ScanFace,
-  Gamepad2,
-  Scale,
-  ShoppingBag,
-  PenTool,
-  Sparkles,
-  Layers,
+  AudioLines,
+  Bot,
+  BrainCircuit,
+  Cloud,
+  Code2,
   FileUser,
-  ImagePlus,
-  ShieldAlert,
-  ShoppingCart
+  Gamepad2,
+  ImageIcon,
+  Languages,
+  MessageSquare,
+  Mic,
+  Package,
+  Phone,
+  Play,
+  Scale,
+  Send,
+  Server,
+  ShoppingBag,
+  Sparkles,
+  Video,
+  Workflow,
 } from "lucide-react";
 
-// 1. YOUR EXACT PRODUCTION APP SOURCE ARRAY
-const PRODUCT_REGISTRY = [
+type CatalogItem = {
+  title: string;
+  description: string;
+  type: string;
+  badge: string;
+  href?: string;
+  icon: React.ElementType;
+};
+
+const productionApps: CatalogItem[] = [
   {
-    id: "language",
     title: "Noah Language",
+    description: "Translation and language AI.",
+    type: "Production App",
+    badge: "Available",
     href: "https://noah-language.vercel.app",
-    desc: "Translation and language AI.",
-    badge: "Bestseller",
-    type: "Lifetime License",
-    icon: <Globe size={22} className="text-cyan-400" />,
-    requiresAuth: true,
+    icon: Languages,
   },
   {
-    id: "visual-scanner",
     title: "Noah AI Visual Scanner",
+    description: "AI image understanding and visual scanning tools.",
+    type: "Production App",
+    badge: "Available",
     href: "https://noah-ai-visual-scanner.vercel.app",
-    desc: "AI image understanding and scanning tools.",
-    badge: "Pro Core",
-    type: "Standalone App",
-    icon: <ScanFace size={22} className="text-purple-400" />,
-    requiresAuth: true,
+    icon: BrainCircuit,
   },
   {
-    id: "games",
     title: "Aura Maze Games",
+    description: "Interactive game ecosystem with multiple experiences.",
+    type: "Production App",
+    badge: "Available",
     href: "https://aura-maze-games.vercel.app",
-    desc: "Game ecosystem inside Noah.",
-    badge: "15+ Games",
-    type: "Asset Pack",
-    icon: <Gamepad2 size={22} className="text-emerald-400" />,
-    requiresAuth: false,
+    icon: Gamepad2,
   },
   {
-    id: "legal",
-    title: "Noah Legal",
-    href: "https://noah-legal.vercel.app",
-    desc: "Legal document tools.",
-    badge: "Premium",
-    type: "Business System",
-    icon: <Scale size={22} className="text-amber-400" />,
-    requiresAuth: true,
-  },
-  {
-    id: "commerce",
     title: "Noah Commerce",
+    description: "E-commerce and storefront system.",
+    type: "Production App",
+    badge: "Available",
     href: "https://noah-commerce.vercel.app",
-    desc: "E-commerce and storefront system.",
-    badge: "Enterprise",
-    type: "Source Code",
-    icon: <ShoppingBag size={22} className="text-rose-400" />,
-    requiresAuth: true,
+    icon: ShoppingBag,
   },
   {
-    id: "ink",
     title: "Noah Ink",
+    description: "Writing and content creation studio.",
+    type: "Production App",
+    badge: "Available",
     href: "https://noah-ink.vercel.app",
-    desc: "Writing and content creation studio.",
-    badge: "Creative",
-    type: "Standalone App",
-    icon: <PenTool size={22} className="text-indigo-400" />,
-    requiresAuth: true,
+    icon: Sparkles,
   },
   {
-    id: "ai-write",
     title: "Noah AI Write",
+    description: "AI writing assistant and productivity platform.",
+    type: "Production App",
+    badge: "Available",
     href: "https://noah-ai-write.vercel.app",
-    desc: "AI writing assistant.",
-    badge: "AI Agent",
-    type: "Lifetime Access",
-    icon: <Sparkles size={22} className="text-yellow-400" />,
-    requiresAuth: true,
+    icon: FileUser,
   },
   {
-    id: "workspace",
     title: "Noah Workspace",
+    description: "Central productivity workspace for the SonicResume ecosystem.",
+    type: "Production App",
+    badge: "Available",
     href: "https://sonicresume.com",
-    desc: "Central productivity workspace.",
-    badge: "Hot Choice",
-    type: "Full Architecture",
-    icon: <Layers size={22} className="text-blue-400" />,
-    requiresAuth: true,
+    icon: Cloud,
   },
   {
-    id: "resume",
     title: "Noah Resume",
+    description: "Resume builder and professional career document system.",
+    type: "Production App",
+    badge: "Available",
     href: "https://noah-resume.vercel.app",
-    desc: "Resume builder system.",
-    badge: "Essential",
-    type: "Standalone App",
-    icon: <FileUser size={22} className="text-teal-400" />,
-    requiresAuth: true,
+    icon: FileUser,
   },
   {
-    id: "image",
-    title: "Noah Image",
-    href: "https://noahimage.vercel.app",
-    desc: "AI image generation tools.",
-    badge: "Graphics Pro",
-    type: "Standalone App",
-    icon: <ImagePlus size={22} className="text-orange-400" />,
-    requiresAuth: true,
+    title: "Chat Justice On Call AI",
+    description: "Legal document and legal technology platform.",
+    type: "Production App",
+    badge: "Available",
+    href: "https://chat.justiceoncall.ca/",
+    icon: Scale,
   },
 ];
 
+const mediaServices: CatalogItem[] = [
+  {
+    title: "Image Generator",
+    description:
+      "AI-powered image creation for graphics, concepts, marketing assets, and creative production.",
+    type: "AI Media",
+    badge: "Service",
+    icon: ImageIcon,
+  },
+  {
+    title: "Voice AI",
+    description:
+      "Voice generation and AI-powered spoken experiences for applications and workflows.",
+    type: "AI Media",
+    badge: "Service",
+    icon: Mic,
+  },
+  {
+    title: "Audio & Music",
+    description:
+      "Audio generation, processing, enhancement, and music-focused AI workflows.",
+    type: "AI Media",
+    badge: "Service",
+    icon: AudioLines,
+  },
+  {
+    title: "Video Generation",
+    description:
+      "AI-assisted video creation, media workflows, and automated video production.",
+    type: "AI Media",
+    badge: "Service",
+    icon: Video,
+  },
+];
+
+const automationServices: CatalogItem[] = [
+  {
+    title: "Workflow Automation",
+    description:
+      "Connected workflows that coordinate applications, files, APIs, events, and business processes.",
+    type: "Automation",
+    badge: "Service",
+    icon: Workflow,
+  },
+  {
+    title: "AI Agents",
+    description:
+      "Task-oriented AI agents that use tools, data, workflows, and application services.",
+    type: "Automation",
+    badge: "Service",
+    icon: Bot,
+  },
+  {
+    title: "Dify Installation",
+    description:
+      "Dify deployment, installation, configuration, and production environment setup.",
+    type: "AI Infrastructure",
+    badge: "Service",
+    icon: Server,
+  },
+  {
+    title: "Dify App Development",
+    description:
+      "Custom Dify applications, workflows, knowledge systems, agents, and integrations.",
+    type: "AI Infrastructure",
+    badge: "Service",
+    icon: Code2,
+  },
+];
+
+const communicationServices: CatalogItem[] = [
+  {
+    title: "SMS Systems",
+    description:
+      "SMS messaging, alerts, notifications, workflow triggers, and application communication.",
+    type: "Communications",
+    badge: "Service",
+    icon: MessageSquare,
+  },
+  {
+    title: "Calling Systems",
+    description:
+      "Voice calling, call routing, automated calls, and communications infrastructure.",
+    type: "Communications",
+    badge: "Service",
+    icon: Phone,
+  },
+  {
+    title: "Messaging Automation",
+    description:
+      "Automated outbound and inbound communication connected to applications and workflows.",
+    type: "Communications",
+    badge: "Service",
+    icon: Send,
+  },
+];
+
+const backendServices: CatalogItem[] = [
+  {
+    title: "Backend Development",
+    description:
+      "APIs, application backends, authentication, databases, business logic, and service architecture.",
+    type: "Backend",
+    badge: "Service",
+    icon: Server,
+  },
+  {
+    title: "API & Integrations",
+    description:
+      "Connect applications and third-party services through secure APIs and integration layers.",
+    type: "Backend",
+    badge: "Service",
+    icon: Code2,
+  },
+  {
+    title: "Cloud & Deployment",
+    description:
+      "Production deployments, environments, infrastructure configuration, and connected cloud services.",
+    type: "Infrastructure",
+    badge: "Service",
+    icon: Cloud,
+  },
+  {
+    title: "Digital Product Development",
+    description:
+      "Custom application development for AI, business tools, automation, and specialized platforms.",
+    type: "Development",
+    badge: "Service",
+    icon: Package,
+  },
+];
+
+const sections = [
+  {
+    title: "Production Applications",
+    description: "The live applications currently part of the SonicResume / NOAH ecosystem.",
+    items: productionApps,
+  },
+  {
+    title: "AI Media",
+    description: "Creative AI capabilities for image, voice, audio, music, and video.",
+    items: mediaServices,
+  },
+  {
+    title: "AI & Automation",
+    description: "Agents, workflows, Dify deployments, and intelligent automation.",
+    items: automationServices,
+  },
+  {
+    title: "Communications",
+    description: "SMS, calling, messaging, and connected communication systems.",
+    items: communicationServices,
+  },
+  {
+    title: "Backend & Development",
+    description: "The infrastructure and engineering services behind connected applications.",
+    items: backendServices,
+  },
+];
+
+function openItem(item: CatalogItem) {
+  if (item.href) {
+    window.open(item.href, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  window.location.href = "/contact";
+}
+
 export default function CatalogPage() {
-  const processPurchase = (url: string) => {
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
   return (
-    <div style={styles.page}>
+    <main style={styles.page}>
+      <section style={styles.hero}>
+        <span style={styles.eyebrow}>SONICRESUME GROUP · NOAH</span>
 
-      {/* HEADER SECTION */}
-      <header style={styles.header}>
-        <div style={styles.metaContainer}>
-          <span style={styles.topBadge}>Ecosystem Marketplace</span>
-        </div>
-        <h1 style={styles.title}>NOAH App Ecosystem Store</h1>
+        <h1 style={styles.title}>Technology Catalog</h1>
+
         <p style={styles.subtitle}>
-          Own premium software applications outright. Direct production assets, source code bases, and lifetime binary licenses without continuous monthly bills.
+          Explore our applications, AI media capabilities, automation,
+          communications infrastructure, backend systems, and technology
+          services.
         </p>
-      </header>
 
-      {/* HOME NAVIGATION BAR */}
-      <div style={{ maxWidth: 1200, margin: "0 auto 32px auto", display: "flex", alignItems: "center" }}>
-        <a 
-          href="https://sonicresume.com" 
-          style={{ display: "flex", alignItems: "center", gap: "8px", color: "#9ca3af", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}
-        >
-          ← Back to Production Workspace
-        </a>
-      </div>
+        <div style={styles.heroLine}>
+          <span>Apps</span>
+          <span>AI</span>
+          <span>Automation</span>
+          <span>Communications</span>
+          <span>Infrastructure</span>
+        </div>
+      </section>
 
-
-      {/* RETAIL PRODUCTS GRID */}
-      <div style={styles.grid}>
-        {PRODUCT_REGISTRY.map((app) => (
-          <div
-            key={app.id}
-            style={styles.card}
-            onClick={() => processPurchase(app.href)}
-          >
-            {/* CARD TOP INFO ROW */}
-            <div style={styles.cardHeader}>
-              <div style={styles.iconWrapper}>{app.icon}</div>
-              <div style={styles.badgeContainer}>
-                {app.requiresAuth && <span style={styles.authBadge}>Auth Required</span>}
-                <span style={styles.appBadge}>{app.badge}</span>
-              </div>
+      {sections.map((section) => (
+        <section key={section.title} style={styles.section}>
+          <div style={styles.sectionHeader}>
+            <div>
+              <span style={styles.sectionKicker}>CATALOG</span>
+              <h2 style={styles.sectionTitle}>{section.title}</h2>
+              <p style={styles.sectionDescription}>{section.description}</p>
             </div>
 
-            {/* DESCRIPTION BLOCK */}
-            <div style={styles.contentBlock}>
-              <h2 style={styles.name}>{app.title}</h2>
-              <span style={styles.licenceType}>{app.type}</span>
-              <p style={styles.desc}>{app.desc}</p>
-            </div>
-
-            {/* RETAIL CALL TO ACTION ELEMENT */}
-            <div style={styles.footerRow}>
-              <div style={styles.priceContainer}>
-                <span style={styles.priceLabel}>OWN PERPETUALLY</span>
-                <span style={styles.priceValue}>{app.badge}</span>
-              </div>
-              <button style={styles.buyButton}>
-                Buy System <ShoppingCart size={14} style={{ marginLeft: 4 }} />
-              </button>
-            </div>
+            <span style={styles.itemCount}>
+              {section.items.length}{" "}
+              {section.items.length === 1 ? "item" : "items"}
+            </span>
           </div>
-        ))}
-      </div>
 
-      {/* POLICY FOULPROOF FOOTER NOTE */}
-      <footer style={styles.guaranteeBox}>
-        <ShieldAlert size={16} className="text-slate-400" />
-        <span style={styles.guaranteeText}>
-          All Rights Reserved.
-        </span>
+          <div style={styles.grid}>
+            {section.items.map((item) => {
+              const Icon = item.icon;
+              const isLive = Boolean(item.href);
+
+              return (
+                <article key={item.title} style={styles.card}>
+                  <div style={styles.cardTop}>
+                    <div style={styles.iconBox}>
+                      <Icon size={23} />
+                    </div>
+
+                    <span
+                      style={{
+                        ...styles.badge,
+                        ...(isLive
+                          ? styles.badgeLive
+                          : styles.badgeService),
+                      }}
+                    >
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <div style={styles.cardBody}>
+                    <span style={styles.type}>{item.type}</span>
+
+                    <h3 style={styles.cardTitle}>{item.title}</h3>
+
+                    <p style={styles.cardDescription}>
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div style={styles.cardFooter}>
+                    <button
+                      type="button"
+                      style={styles.button}
+                      onClick={() => openItem(item)}
+                    >
+                      {isLive ? "Open App" : "Learn More"}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
+      <section style={styles.bottom}>
+        <div>
+          <span style={styles.sectionKicker}>SONICRESUME GROUP</span>
+
+          <h2 style={styles.bottomTitle}>
+            One ecosystem. Applications, AI, automation and infrastructure.
+          </h2>
+
+          <p style={styles.bottomDescription}>
+            The catalog is the place to discover what the group builds and
+            provides. Live applications open directly. Service offerings can
+            be developed, deployed, or integrated for your organization.
+          </p>
+        </div>
+      </section>
+
+      <footer style={styles.footer}>
+        <span>SonicResume Group</span>
+        <span>NOAH Technology Catalog</span>
       </footer>
-
-    </div>
+    </main>
   );
 }
 
-// 2. CONVERSION OPTIMIZED INLINE STYLING MATRIX (DARK HIGH TECH)
 const styles: Record<string, React.CSSProperties> = {
   page: {
     minHeight: "100vh",
-    padding: "60px 24px",
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    backgroundColor: "#030712",
-    color: "#f3f4f6",
-    backgroundImage: "radial-gradient(circle at 50% 0%, #1e1b4b 0%, #030712 60%)",
+    padding: "56px 24px 72px",
+    boxSizing: "border-box",
+    fontFamily:
+      "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    color: "#f8fafc",
+    background:
+      "radial-gradient(circle at 50% 0%, #172554 0%, #07111f 35%, #020617 72%)",
   },
-  header: {
+
+  hero: {
+    maxWidth: 950,
+    margin: "0 auto 70px",
     textAlign: "center",
-    maxWidth: 680,
-    margin: "0 auto 56px auto",
   },
-  metaContainer: {
+
+  eyebrow: {
+    display: "inline-block",
     marginBottom: 14,
-  },
-  topBadge: {
     fontSize: 10,
-    letterSpacing: "0.15em",
-    textTransform: "uppercase",
     fontWeight: 800,
-    color: "#22d3ee",
-    border: "1px solid rgba(34, 211, 238, 0.2)",
-    padding: "4px 10px",
-    borderRadius: 99,
-    background: "rgba(34, 211, 238, 0.05)",
+    letterSpacing: "0.16em",
+    color: "#67e8f9",
   },
+
   title: {
-    fontSize: 38,
-    fontWeight: 900,
-    color: "#ffffff",
-    letterSpacing: "-0.025em",
-    marginBottom: 16,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: "#9ca3af",
-    lineHeight: "1.625",
-  },
-  grid: {
-    maxWidth: 1200,
-    margin: "0 auto",
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-    gap: 24,
-  },
-  card: {
-    background: "#0b0f19",
-    border: "1px solid #1f2937",
-    borderRadius: 16,
-    padding: 24,
-    cursor: "pointer",
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between",
-    position: "relative",
-    overflow: "hidden",
-  },
-  cardHeader: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  badgeContainer: {
-    display: "flex",
-    gap: 6,
-    alignItems: "center",
-  },
-  authBadge: {
-    fontSize: 9,
-    fontWeight: 700,
-    background: "rgba(239, 68, 68, 0.1)",
-    color: "#ef4444",
-    padding: "3px 6px",
-    borderRadius: 4,
-    border: "1px solid rgba(239, 68, 68, 0.15)",
-  },
-  iconWrapper: {
-    background: "#111827",
-    border: "1px solid #374151",
-    padding: 10,
-    borderRadius: 12,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  appBadge: {
-    fontSize: 10,
-    fontWeight: 700,
-    background: "rgba(255, 255, 255, 0.06)",
-    color: "#e5e7eb",
-    padding: "3px 8px",
-    borderRadius: 6,
-    border: "1px solid rgba(255, 255, 255, 0.05)",
-    letterSpacing: "0.02em",
-  },
-  contentBlock: {
-    flex: 1,
-    marginBottom: 28,
-  },
-  name: {
-    fontSize: 19,
-    fontWeight: 800,
-    color: "#ffffff",
-    margin: "0 0 4px 0",
-  },
-  licenceType: {
-    fontSize: 11,
-    color: "#6b7280",
-    fontWeight: 500,
-    display: "block",
-    marginBottom: 12,
-    textTransform: "uppercase",
-    letterSpacing: "0.02em",
-  },
-  desc: {
-    fontSize: 13,
-    color: "#9ca3af",
-    lineHeight: "1.55",
     margin: 0,
+    fontSize: "clamp(40px, 7vw, 68px)",
+    lineHeight: 1,
+    fontWeight: 900,
+    letterSpacing: "-0.045em",
   },
-  footerRow: {
+
+  subtitle: {
+    maxWidth: 800,
+    margin: "20px auto 0",
+    color: "#94a3b8",
+    fontSize: 17,
+    lineHeight: 1.75,
+  },
+
+  heroLine: {
+    marginTop: 28,
     display: "flex",
+    justifyContent: "center",
     alignItems: "center",
-    justifyContent: "space-between",
-    paddingTop: 16,
-    borderTop: "1px solid #1f2937",
+    flexWrap: "wrap",
+    gap: 10,
+    color: "#64748b",
+    fontSize: 11,
+    fontWeight: 800,
+    textTransform: "uppercase",
+    letterSpacing: "0.08em",
   },
-  priceContainer: {
+
+  section: {
+    maxWidth: 1200,
+    margin: "0 auto 64px",
+  },
+
+  sectionHeader: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "end",
+    gap: 20,
+    marginBottom: 22,
+    flexWrap: "wrap",
+  },
+
+  sectionKicker: {
+    fontSize: 10,
+    fontWeight: 800,
+    letterSpacing: "0.14em",
+    color: "#64748b",
+  },
+
+  sectionTitle: {
+    margin: "6px 0 6px",
+    fontSize: 28,
+    fontWeight: 850,
+    letterSpacing: "-0.025em",
+  },
+
+  sectionDescription: {
+    margin: 0,
+    maxWidth: 700,
+    color: "#64748b",
+    fontSize: 13,
+    lineHeight: 1.6,
+  },
+
+  itemCount: {
+    color: "#64748b",
+    fontSize: 11,
+    fontWeight: 800,
+  },
+
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+    gap: 18,
+  },
+
+  card: {
+    minHeight: 265,
+    padding: 22,
+    borderRadius: 18,
+    border: "1px solid #1e293b",
+    background: "rgba(11, 18, 32, 0.94)",
     display: "flex",
     flexDirection: "column",
+    boxSizing: "border-box",
   },
-  priceLabel: {
-    fontSize: 9,
-    fontWeight: 700,
-    color: "#6b7280",
-    letterSpacing: "0.05em",
-  },
-  priceValue: {
-    fontSize: 14,
-    fontWeight: 800,
-    color: "#ffffff",
-    marginTop: 1,
-    textTransform: "uppercase",
-    letterSpacing: "0.02em",
-  },
-  buyButton: {
-    backgroundColor: "#2563eb",
-    color: "#ffffff",
-    border: "none",
-    borderRadius: 10,
-    padding: "10px 16px",
-    fontSize: 12,
-    fontWeight: 700,
-    cursor: "pointer",
+
+  cardTop: {
     display: "flex",
-    alignItems: "center",
-    boxShadow: "0 4px 12px rgba(37, 99, 235, 0.2)",
+    justifyContent: "space-between",
+    alignItems: "start",
+    gap: 12,
   },
-  guaranteeBox: {
+
+  iconBox: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    background: "#111827",
+    border: "1px solid #334155",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
-    marginTop: 64,
-    textAlign: "center",
+    color: "#67e8f9",
+    flexShrink: 0,
   },
-  guaranteeText: {
+
+  badge: {
+    padding: "5px 8px",
+    borderRadius: 999,
+    fontSize: 9,
+    fontWeight: 800,
+    textTransform: "uppercase",
+    letterSpacing: "0.06em",
+  },
+
+  badgeLive: {
+    color: "#86efac",
+    background: "rgba(34, 197, 94, 0.08)",
+    border: "1px solid rgba(34, 197, 94, 0.16)",
+  },
+
+  badgeService: {
+    color: "#93c5fd",
+    background: "rgba(37, 99, 235, 0.08)",
+    border: "1px solid rgba(37, 99, 235, 0.16)",
+  },
+
+  cardBody: {
+    flex: 1,
+    marginTop: 20,
+  },
+
+  type: {
+    display: "block",
+    marginBottom: 7,
+    color: "#64748b",
+    fontSize: 10,
+    fontWeight: 800,
+    textTransform: "uppercase",
+    letterSpacing: "0.08em",
+  },
+
+  cardTitle: {
+    margin: 0,
+    fontSize: 20,
+    lineHeight: 1.25,
+    fontWeight: 800,
+    color: "#ffffff",
+  },
+
+  cardDescription: {
+    margin: "11px 0 0",
+    color: "#94a3b8",
+    fontSize: 13,
+    lineHeight: 1.65,
+  },
+
+  cardFooter: {
+    marginTop: 22,
+    paddingTop: 16,
+    borderTop: "1px solid #1e293b",
+  },
+
+  button: {
+    width: "100%",
+    padding: "11px 14px",
+    borderRadius: 10,
+    border: "1px solid #334155",
+    background: "#111827",
+    color: "#e2e8f0",
     fontSize: 12,
-    color: "#4b5563",
-    fontWeight: 500,
+    fontWeight: 800,
+    cursor: "pointer",
+  },
+
+  bottom: {
+    maxWidth: 1200,
+    margin: "10px auto 0",
+    padding: "34px 30px",
+    borderRadius: 20,
+    border: "1px solid #1e293b",
+    background:
+      "linear-gradient(135deg, rgba(8, 47, 73, 0.5), rgba(15, 23, 42, 0.92))",
+    boxSizing: "border-box",
+  },
+
+  bottomTitle: {
+    maxWidth: 800,
+    margin: "8px 0 12px",
+    fontSize: 28,
+    lineHeight: 1.2,
+    fontWeight: 850,
+  },
+
+  bottomDescription: {
+    maxWidth: 820,
+    margin: 0,
+    color: "#94a3b8",
+    fontSize: 14,
+    lineHeight: 1.75,
+  },
+
+  footer: {
+    maxWidth: 1200,
+    margin: "42px auto 0",
+    paddingTop: 20,
+    borderTop: "1px solid #1e293b",
+    display: "flex",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 12,
+    color: "#64748b",
+    fontSize: 12,
   },
 };

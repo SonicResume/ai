@@ -45,17 +45,6 @@ export default function BlogPage() {
     }}>
       <div style={{ maxWidth: '700px', margin: '0 auto' }}>
         
-        {/* Simple Navigation Bar */}
-        <header style={{ marginBottom: '40px', paddingBottom: '20px', borderBottom: '1px solid #e2e8f0', textAlign: 'left' }}>
-          <Link href="/" style={{ color: '#00469c', textDecoration: 'none', fontWeight: 'bold', marginRight: '20px' }}>Home</Link>
-          <button 
-            onClick={() => setSelectedPostId(null)} 
-            style={{ background: 'none', border: 'none', color: '#00469c', textDecoration: 'none', fontWeight: 'bold', cursor: 'pointer', fontSize: '16px', padding: 0 }}
-          >
-            Blog
-          </button>
-        </header>
-
         <main>
           {activePost ? (
             /* VIEW A: SHOW FULL ACTIVE ARTICLE CONTENT */

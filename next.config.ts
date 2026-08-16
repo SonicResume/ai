@@ -4,13 +4,28 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/debugging-pricing",
+        destination: "/services",
+        permanent: true,
+      },
+      {
         source: "/contact-us-2",
         destination: "/contact",
         permanent: true,
       },
       {
-        source: "/debugging-pricing",
-        destination: "/services",
+        source: "/product-tag/:path*",
+        destination: "/catalog",
+        permanent: true,
+      },
+      {
+        source: "/wp-admin/:path*",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/wp-content/:path*",
+        destination: "/",
         permanent: true,
       },
     ];

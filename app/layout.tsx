@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Navbar from "@/components/layout/Navbar";
 
 // SEO + Google Verification
 export const metadata: Metadata = {
   metadataBase: new URL("https://sonicresume.com"),
 
   title: "SonicResume Group | Enterprise Software Ecosystem",
+
   description:
     "Deploy secure, production-ready backend code engines and automation tools.",
 
@@ -16,8 +18,8 @@ export const metadata: Metadata = {
     "Backend systems",
   ],
 
-  icons: {
-    icon: "/favicon.ico",
+    icons: {
+    icon: "/favicon.png",
   },
 
   verification: {
@@ -52,8 +54,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, padding: 0, background: "#090d16" }}>
-        {children}
+      <body
+        style={{
+          margin: 0,
+          padding: 0,
+          background: "#ffffff",
+        }}
+      >
+        <Navbar />
+
+        <main>{children}</main>
       </body>
     </html>
   );

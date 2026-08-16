@@ -3,13 +3,6 @@
 import Link from "next/link";
 
 export default function ContactPage() {
-  const menuLinks = [
-    { label: "Home", path: "/" },
-    { label: "Catalog", path: "/catalog" },
-    { label: "Services", path: "/services" },
-    { label: "Blog", path: "/blog" },
-    { label: "Contact", path: "/contact" },
-  ];
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -74,24 +67,6 @@ export default function ContactPage() {
           <div style={{ fontWeight: "bold", color: "#00469c" }}>
             SonicResume Group
           </div>
-
-          <nav style={{ display: "flex", gap: "20px" }}>
-            {menuLinks.map((link) => (
-              <Link
-                key={link.path}
-                href={link.path}
-                style={{
-                  textDecoration: "none",
-                  color:
-                    link.label === "Contact" ? "#00469c" : "#475569",
-                  fontWeight:
-                    link.label === "Contact" ? "bold" : "500",
-                }}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
         </header>
 
         {/* CONTENT */}
