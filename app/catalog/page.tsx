@@ -43,6 +43,14 @@ type CatalogItem = {
 
 const productionApps: CatalogItem[] = [
   {
+    title: "AVA Workspace",
+    description: "AI legal research, document intelligence, drafting assistance and professional legal workflow tools.",
+    type: "AI Legal Technology",
+    badge: "Available",
+    href: "https://ava-workspace.onrender.com",
+    icon: Scale,
+  },
+  {
     title: "Pronunciation & Translations",
     description:
       "Speak, listen, translate, scan, and improve your pronunciation.",
@@ -50,15 +58,6 @@ const productionApps: CatalogItem[] = [
     badge: "Coming Soon",
     href: "https://noah-translations.vercel.app/",
     icon: Languages,
-  },
-  {
-  title: "Accessibility & Communication",
-  description:
-    "Speak, listen, translate, scan, use Braille, and explore accessibility tools with maps.",
-  type: "Production App",
-  badge: "Coming Soon",
-  href: "https://language.sonicresume.com/",
-  icon: Languages,
   },
   {
     title: "Noah AI Visual Scanner",
@@ -83,7 +82,7 @@ const productionApps: CatalogItem[] = [
     description:
       "Interactive game ecosystem with multiple experiences.",
     type: "Production App",
-    badge: "Coming Soon",
+    badge: "Available",
     href: "https://aura-maze-games.vercel.app",
     icon: Gamepad2,
   },
@@ -151,32 +150,7 @@ const productionApps: CatalogItem[] = [
   icon: ShieldCheck,
 },
  
-  {
-    title: "NOAH Image",
-    description: "AI image creation and creative visual tools.",
-    type: "Application",
-    badge: "Coming Soon",
-    href: "https://noahimage.vercel.app",
-    icon: ImageIcon,
-  },
 
-  {
-    title: "NOAH Anime Studio",
-    description: "Anime and animation creation tools.",
-    type: "Application",
-    badge: "Coming Soon",
-    href: "https://noah-anime-studio.vercel.app",
-    icon: Video,
-  },
-
-  {
-    title: "OpenSign Justice",
-    description: "Electronic document signing tools.",
-    type: "Application",
-    badge: "Coming Soon",
-    href: "https://sign.justiceoncall.ca",
-    icon: FileUser,
-  },
 
   {
     title: "MissedCallSMS",
@@ -330,6 +304,39 @@ const communicationServices: CatalogItem[] = [
 
 const businessSoftwareServices: CatalogItem[] = [
   {
+    title: "OpenSign Justice",
+    description: "Electronic document signing tools.",
+    type: "Application",
+    badge: "Coming Soon",
+    href: "https://sign.justiceoncall.ca",
+    icon: FileUser,
+  },
+
+  {
+    title: "TalkAid — Video Conferencing",
+    description: "Private video meetings, screen sharing, virtual consultations and business collaboration.",
+    type: "Business Communications",
+    badge: "Custom Order",
+    href: "/custom-order?service=TalkAid",
+    icon: Video,
+  },
+  {
+    title: "Graphic Design & Desktop Publishing",
+    description: "Professional installation and configuration of graphic design, vector illustration, page layout and publishing software.",
+    type: "Software Installation",
+    badge: "Custom Order",
+    href: "/custom-order?service=Graphic%20Design%20%26%20Desktop%20Publishing",
+    icon: ImageIcon,
+  },
+  {
+    title: "NOAH Video Studio",
+    description: "Professional AI image, video and animation software for local installation.",
+    type: "AI Software & Installation",
+    badge: "Custom Order",
+    href: "/custom-order?service=NOAH%20Video%20Studio",
+    icon: Video,
+  },
+  {
     title: "Chatwoot Installation",
     description:
       "Customer support platform installation, configuration, inbox setup, web chat, messaging, automation, and integrations.",
@@ -354,62 +361,6 @@ const businessSoftwareServices: CatalogItem[] = [
     badge: "New",
     href: "/custom-order",
     icon: Mail,
-  },
-  {
-    title: "Invoice Ninja Installation",
-    description:
-      "Invoice Ninja installation and configuration for invoicing, estimates, clients, payments, and business billing.",
-    type: "Billing & Invoicing",
-    badge: "Service",
-    icon: FileUser,
-  },
-  {
-    title: "Smart Config Gallery Installation",
-    description:
-      "Installation and configuration of Smart Config Gallery for organized configuration and management workflows.",
-    type: "Business Software",
-    badge: "Service",
-    icon: Package,
-  },
-  {
-    title: "Killer PDF Installation",
-    description:
-      "Installation and configuration of Killer PDF for professional PDF generation and document workflows.",
-    type: "PDF & Documents",
-    badge: "Service",
-    icon: FileUser,
-  },
-  {
-    title: "Docket Interest USA Installation",
-    description:
-      "Installation and configuration of Docket Interest USA for docket, interest, legal, and related calculation workflows.",
-    type: "Legal Technology",
-    badge: "Service",
-    icon: Scale,
-  },
-  {
-    title: "Crater Installation",
-    description:
-      "Installation and configuration of Crater open-source invoicing and business billing software.",
-    type: "Billing & Invoicing",
-    badge: "Service",
-    icon: FileUser,
-  },
-  {
-    title: "Vencord Installation",
-    description:
-      "Installation and configuration of Vencord with custom setup and supported Discord client enhancements.",
-    type: "Software Installation",
-    badge: "Service",
-    icon: Code2,
-  },
-  {
-    title: "Kdenlive Installation",
-    description:
-      "Kdenlive installation and configuration for professional video editing and media production workflows.",
-    type: "Video Editing",
-    badge: "Service",
-    icon: Play,
   },
 ];
 
@@ -499,7 +450,7 @@ export default function CatalogPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const total = sections.reduce((n, s) => n + s.items.length, 0);
-  const filtered = sections.filter(s => category === "All" || s.title === category).map(s => ({...s, items: s.items.filter(i => `${i.title} ${i.description} ${i.type} ${s.title}`.toLowerCase().includes(query.trim().toLowerCase()))})).filter(s => s.items.length);
+  const filtered = sections.filter(s => category === "All" || s.title === category).map(s => ({...s, items: [...s.items].sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" })).filter(i => `${i.title} ${i.description} ${i.type} ${s.title}`.toLowerCase().includes(query.trim().toLowerCase()))})).filter(s => s.items.length);
   const count = filtered.reduce((n,s) => n+s.items.length,0);
   return <main className="srg-catalog">
     <div className="catalog-wrap">
@@ -509,7 +460,7 @@ export default function CatalogPage() {
         <div className="hero-stats"><div><strong>{total}</strong><span>Catalog offerings</span></div><div><strong>{sections.length}</strong><span>Technology categories</span></div><div><strong>{productionApps.length}</strong><span>Application listings</span></div></div>
       </header>
       <div className="catalog-tools"><label className="search-box"><Search size={21}/><input aria-label="Search catalog" placeholder="Search applications, services, technology..." value={query} onChange={e=>setQuery(e.target.value)}/>{query && <button onClick={()=>setQuery("")} aria-label="Clear search">×</button>}</label><nav aria-label="Catalog categories" className="filters">{["All",...sections.map(s=>s.title)].map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</nav><p className="results" aria-live="polite">Showing {count} of {total} offerings</p></div>
-      {filtered.map((section)=>{const index=sections.findIndex(s=>s.title===section.title);return <section key={section.title} className="catalog-section" data-tone={index}><header className="section-head"><div><div className="kicker">0{index+1} / TECHNOLOGY COLLECTION</div><h2>{section.title}</h2><p>{section.description}</p></div><span>{section.items.length} offerings</span></header><div className="catalog-grid">{section.items.map(item=>{const Icon=item.icon;const external=Boolean(item.href?.startsWith("https://"));return <article className="catalog-card" key={item.title}><div className="card-art"><div className="art-grid"/><Icon size={64} strokeWidth={1.25}/><span className="status" data-status={item.badge}>{item.badge}</span></div><div className="card-copy"><div className="kicker">{item.type}</div><h3>{item.title}</h3><p>{item.description}</p><a className="card-action" href={item.badge === "Coming Soon" ? "/custom-order" : item.href || "/contact"} target={item.badge !== "Coming Soon" && item.href ? "_blank" : undefined} rel={item.href ? "noopener noreferrer" : undefined}>{item.badge === "Coming Soon" ? "Inquire About Purchase" : item.href === "/custom-order" ? "Request solution" : item.href === "/creative-studios" || item.href?.includes("/store/media") ? "Explore offering" : external ? "Open application" : "Learn more"}<span aria-hidden="true">↗</span></a></div></article>})}</div></section>})}
+      {filtered.map((section)=>{const index=sections.findIndex(s=>s.title===section.title);return <section key={section.title} className="catalog-section" data-tone={index}><header className="section-head"><div><div className="kicker">0{index+1} / TECHNOLOGY COLLECTION</div><h2>{section.title}</h2><p>{section.description}</p></div><span>{section.items.length} offerings</span></header><div className="catalog-grid">{section.items.map(item=>{const Icon=item.icon;const external=Boolean(item.href?.startsWith("https://"));return <article className="catalog-card" key={item.title}><div className="card-art"><div className="art-grid"/><Icon size={64} strokeWidth={1.25}/><span className="status" data-status={item.badge}>{item.badge}</span></div><div className="card-copy"><div className="kicker">{item.type}</div><h3>{item.title}</h3><p>{item.description}</p><a className="card-action" href={item.badge === "Coming Soon" ? "/custom-order" : item.href || "/contact"} target={item.badge !== "Coming Soon" && item.href ? "_blank" : undefined} rel={item.href ? "noopener noreferrer" : undefined}>{item.title === "NOAH Video Studio" ? "Order Now" : item.badge === "Coming Soon" ? "Inquire About Purchase" : item.href?.startsWith("/custom-order?service=") ? "Order Now" : item.href === "/custom-order" ? "Request solution" : item.href === "/creative-studios" || item.href?.includes("/store/media") ? "Explore offering" : external ? "Open application" : "Learn more"}<span aria-hidden="true">↗</span></a></div></article>})}</div></section>})}
       {!count && <div className="empty"><h2>No matching offerings</h2><button onClick={()=>{setQuery("");setCategory("All")}}>Clear filters</button></div>}
       <details className="guarantee"><summary><ShieldCheck size={22}/> Production Guarantee</summary><p>The production guarantee applies to available products in their supported production configuration. Coming Soon listings are open for purchase inquiries and are not represented as production-ready.</p><p>Individual online environments, demonstrations, or deployed instances may occasionally be unavailable due to hosting changes, third-party services, AI providers, API availability, usage limits, or other environmental dependencies. We do not guarantee continuous availability of any specific environment or deployment.</p><p>If an application is temporarily unavailable or not functioning as expected, please contact us. We can provide or demonstrate a working version of the same product and version for verification.</p></details>
       <section className="catalog-cta"><div><div className="kicker">SONICRESUME GROUP</div><h2>Need something built around you?</h2><p>Custom development, installation, deployment and integration.</p></div><a className="hero-link" href="/custom-order">Discuss your project ↗</a></section>
